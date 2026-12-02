@@ -8,6 +8,7 @@ const state = {
   timeRemaining: 0,  // seconds
   timerId: null,
   isFinished: false,
+  isAutoReloading: false,
   startTime: null,
   endTime: null
 };
@@ -46,11 +47,58 @@ const soundEffects = {
   }
 };
 
-// Peringatan Browser saat mencoba me-refresh halaman saat ujian aktif
+// Helper cek apakah ujian sedang aktif
+function isExamActive() {
+  return Boolean(state.startTime && !state.isFinished && !state.isAutoReloading);
+}
+
+// Auto-refresh otomatis saat siswa membuka tab baru / pindah tab / keluar / close di Chrome
+function triggerAntiCheatReload(reason) {
+  if (!isExamActive()) return;
+  state.isAutoReloading = true;
+  clearInterval(state.timerId);
+  try {
+    sessionStorage.setItem(
+      "cbt_cheat_reset_reason",
+      reason || "Terdeteksi membuka tab lain atau menutup/meninggalkan halaman ujian."
+    );
+  } catch (err) {
+    // Abaikan jika sessionStorage tidak tersedia
+  }
+  window.location.reload();
+}
+
+// Deteksi pindah tab / buka tab baru / minimize di Chrome
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && isExamActive()) {
+    triggerAntiCheatReload("Anda membuka tab lain, berpindah tab, atau meminimalkan Chrome saat ujian berlangsung.");
+  }
+});
+
+// Deteksi kehilangan fokus jendela Chrome (buka window/tab baru, split screen, dll)
+window.addEventListener("blur", () => {
+  if (isExamActive()) {
+    triggerAntiCheatReload("Anda membuka tab/jendela lain atau keluar dari layar ujian Chrome.");
+  }
+});
+
+// Deteksi halaman ditutup / berpindah URL
+window.addEventListener("pagehide", () => {
+  if (isExamActive()) {
+    try {
+      sessionStorage.setItem(
+        "cbt_cheat_reset_reason",
+        "Halaman ujian ditutup atau ditinggalkan sebelum selesai dikumpulkan."
+      );
+    } catch (err) {}
+  }
+});
+
+// Peringatan Browser saat mencoba me-refresh atau menutup tab secara manual saat ujian aktif
 window.addEventListener("beforeunload", (e) => {
-  if (!state.isFinished && state.startTime) {
+  if (isExamActive()) {
     e.preventDefault();
-    e.returnValue = "Ujian sedang berlangsung! Jangan me-refresh halaman agar jawaban Anda tidak hilang.";
+    e.returnValue = "Ujian sedang berlangsung! Jangan me-refresh atau menutup halaman agar jawaban tidak hilang.";
     return e.returnValue;
   }
 });
@@ -91,6 +139,12 @@ function startExam(e) {
   state.startTime = new Date();
   state.timeRemaining = examConfig.durationMinutes * 60;
   state.isFinished = false;
+  state.isAutoReloading = false;
+
+  const cheatAlert = document.getElementById("anti-cheat-alert");
+  if (cheatAlert) {
+    cheatAlert.classList.add("hidden");
+  }
 
   // Header Displays
   const dispName = document.getElementById("display-student-name");
@@ -339,8 +393,9 @@ function startTimer() {
 
     if (state.timeRemaining <= 0) {
       clearInterval(state.timerId);
-      alert("Waktu ujian telah selesai! Seluruh lembar jawaban Anda otomatis dikumpulkan.");
+      state.isFinished = true;
       submitExam();
+      alert("Waktu ujian telah selesai! Seluruh lembar jawaban Anda otomatis dikumpulkan.");
     }
   }, 1000);
 }
@@ -571,10 +626,14 @@ function renderReviewSection() {
 // Restart Exam
 function restartExam() {
   if (confirm("Ulangi latihan ujian dari awal?")) {
+    clearInterval(state.timerId);
     state.answers = {};
     state.doubtful = {};
     state.currentIndex = 0;
     state.isFinished = false;
+    state.isAutoReloading = false;
+    state.startTime = null;
+    state.endTime = null;
 
     const screenLogin = document.getElementById("screen-login");
     const screenExam = document.getElementById("screen-exam");
@@ -618,6 +677,20 @@ function initApp() {
       startExam(e);
     });
   }
+
+  // Tampilkan notifikasi jika halaman baru saja di-refresh otomatis oleh sistem anti-curang
+  try {
+    const resetReason = sessionStorage.getItem("cbt_cheat_reset_reason");
+    if (resetReason) {
+      sessionStorage.removeItem("cbt_cheat_reset_reason");
+      const alertBox = document.getElementById("anti-cheat-alert");
+      const alertMsg = document.getElementById("anti-cheat-alert-msg");
+      if (alertBox && alertMsg) {
+        alertMsg.textContent = `${resetReason} Silakan isi kembali Nama & Kelas untuk mengulang ujian dari awal.`;
+        alertBox.classList.remove("hidden");
+      }
+    }
+  } catch (err) {}
 }
 
 if (document.readyState === "loading") {

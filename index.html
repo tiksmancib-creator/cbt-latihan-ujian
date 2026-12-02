@@ -94,7 +94,15 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm font-medium text-slate-900 transition placeholder:text-slate-400">
           </div>
 
-          <!-- PERINGATAN JANGAN DI REFRESH -->
+          <!-- Notifikasi Reset Otomatis Anti-Curang (Muncul jika siswa buka tab/close/keluar) -->
+          <div id="anti-cheat-alert" class="hidden p-3.5 bg-rose-100 rounded-xl border-2 border-rose-500 text-rose-950 text-xs space-y-1 shadow-sm">
+            <div class="font-black flex items-center space-x-1.5 text-rose-800">
+              <span>🚨 UJIAN DI-RESET OTOMATIS!</span>
+            </div>
+            <p id="anti-cheat-alert-msg" class="text-[11px] font-semibold leading-relaxed"></p>
+          </div>
+
+          <!-- PERINGATAN JANGAN DI REFRESH / BUKA TAB BARU -->
           <div class="p-3 bg-rose-50 rounded-xl border border-rose-300 text-xs text-rose-900 space-y-1">
             <div class="font-extrabold flex items-center space-x-1.5 text-rose-800">
               <svg class="w-4 h-4 text-rose-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -103,7 +111,7 @@
               <span>PERINGATAN PENTING:</span>
             </div>
             <p class="text-rose-950 text-[11px] font-medium leading-relaxed">
-              ⚠️ <strong>JANGAN ME-REFRESH (MUAT ULANG) HALAMAN</strong> selama mengerjakan ujian agar jawaban tidak terhapus/hilang!
+              ⚠️ <strong>JANGAN ME-REFRESH</strong> halaman, <strong>MEMBUKA TAB BARU</strong> di Chrome, atau <strong>MENUTUP/KELUAR</strong> dari browser selama ujian! Sistem akan <strong>REFRESH OTOMATIS</strong> dan jawaban Anda akan terhapus.
             </p>
           </div>
 
@@ -179,10 +187,10 @@
           <div id="exam-progress-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%;"></div>
         </div>
 
-        <!-- Warning bar: Jangan Refresh -->
+        <!-- Warning bar: Jangan Refresh / Buka Tab -->
         <div class="mt-1 text-[10px] text-amber-200 font-semibold flex items-center justify-between">
-          <span>⚠️ Jangan refresh halaman</span>
-          <span class="text-blue-200">Tersimpan Otomatis</span>
+          <span>⚠️ Jangan refresh / buka tab lain (Auto-Reset)</span>
+          <span class="text-blue-200">Mode Ujian Aktif</span>
         </div>
       </header>
 
@@ -449,6 +457,83 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
             <span>Cetak PDF</span>
           </button>
+        </div>
+
+        <!-- KISI-KISI SINGKAT UJIAN INFORMATIKA -->
+        <div class="p-3.5 sm:p-5 border-b border-slate-200 bg-indigo-50/30">
+          <div class="mb-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wide mb-1">
+              Panduan Belajar Siswa
+            </span>
+            <h3 class="text-sm sm:text-base font-black text-slate-900">
+              📚 Kisi-Kisi Singkat Ujian Informatika
+            </h3>
+            <p class="text-[11px] font-semibold text-indigo-800 mt-0.5">
+              Kisi-Kisi &amp; Ringkasan Materi Ujian Informatika Kelas X (Fase E)
+            </p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <!-- Header Label Kolom -->
+            <div class="hidden sm:grid sm:grid-cols-12 bg-slate-800 text-white rounded-t-xl px-3 py-2 font-bold text-[11px] uppercase tracking-wider">
+              <div class="col-span-4">Materi Pokok</div>
+              <div class="col-span-8">Pokok Bahasan yang Harus Dipelajari Siswa</div>
+            </div>
+
+            <!-- 1. Berpikir Komputasional -->
+            <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden shadow-xs">
+              <div class="bg-indigo-900 text-white px-3.5 py-2 flex items-center justify-between">
+                <span class="font-extrabold text-xs">1. Berpikir Komputasional</span>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">Materi Pokok</span>
+              </div>
+              <div class="p-3.5 text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-1.5">
+                <div class="text-[10px] font-bold text-indigo-700 uppercase tracking-wide mb-1">Pokok Bahasan yang Harus Dipelajari Siswa:</div>
+                <p>• <strong>Pengertian &amp; Manfaat:</strong> Cara berpikir logis dan sistematis untuk memecahkan masalah sehari-hari maupun digital (tidak harus selalu memakai komputer/koding), serta menjadi dasar pemrograman dan AI.</p>
+                <p>• <strong>Dekomposisi:</strong> Memecah masalah/sistem besar yang kompleks menjadi bagian-bagian kecil agar lebih mudah dikelola.</p>
+                <p>• <strong>Pengenalan Pola:</strong> Menemukan kesamaan alur, tren, atau aturan berulang dari pengalaman/data untuk mempermudah solusi.</p>
+                <p>• <strong>Abstraksi:</strong> Menyaring data/informasi penting yang relevan dan mengabaikan rincian yang tidak berpengaruh pada solusi.</p>
+                <p>• <strong>Algoritma:</strong> Menyusun urutan langkah kerja yang jelas, logis, dan berurutan (memahami dampak jika urutan langkah tertukar/keliru).</p>
+              </div>
+            </div>
+
+            <!-- 2. Sistem Komputer & CPU -->
+            <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden shadow-xs">
+              <div class="bg-indigo-900 text-white px-3.5 py-2 flex items-center justify-between">
+                <span class="font-extrabold text-xs">2. Sistem Komputer &amp; CPU</span>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">Materi Pokok</span>
+              </div>
+              <div class="p-3.5 text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-1.5">
+                <div class="text-[10px] font-bold text-indigo-700 uppercase tracking-wide mb-1">Pokok Bahasan yang Harus Dipelajari Siswa:</div>
+                <p>• <strong>Alur Kerja Sistem Komputer:</strong> Siklus Input → Process → Output yang didukung Storage, serta cara kerja cepat (dalam milidetik) dari penekanan keyboard hingga tampil di layar.</p>
+                <div>
+                  <p>• <strong>Klasifikasi Perangkat Keras:</strong></p>
+                  <div class="pl-3 mt-1 space-y-0.5 text-slate-600">
+                    <p>- <strong>Input:</strong> Keyboard, mouse, scanner, mikrofon, sensor.</p>
+                    <p>- <strong>Process:</strong> CPU, GPU (olah grafis/visual), Motherboard (papan sirkuit penghubung).</p>
+                    <p>- <strong>Storage:</strong> RAM, SSD, HDD, flash drive.</p>
+                    <p>- <strong>Output:</strong> Monitor, printer, plotter, speaker.</p>
+                  </div>
+                </div>
+                <p>• <strong>Komponen Internal CPU:</strong> ALU (operasi matematika &amp; perbandingan logika), CU (pengatur &amp; pengarah operasi), dan Register (memori paling cepat berukuran kecil untuk data aktif).</p>
+                <p>• <strong>Perbedaan Memori:</strong> RAM bersifat sementara (<em>volatile</em>, hilang saat listrik mati, seperti meja kerja) vs SSD/HDD bersifat permanen (<em>non-volatile</em>, tahan lama, seperti lemari arsip).</p>
+              </div>
+            </div>
+
+            <!-- 3. Dampak Sosial Informatika -->
+            <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden shadow-xs">
+              <div class="bg-indigo-900 text-white px-3.5 py-2 flex items-center justify-between">
+                <span class="font-extrabold text-xs">3. Dampak Sosial Informatika</span>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">Materi Pokok</span>
+              </div>
+              <div class="p-3.5 text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-1.5">
+                <div class="text-[10px] font-bold text-indigo-700 uppercase tracking-wide mb-1">Pokok Bahasan yang Harus Dipelajari Siswa:</div>
+                <p>• <strong>Sejarah &amp; Evolusi Komputer:</strong> Kontribusi Charles Babbage, Ada Lovelace (programmer pertama), Alan Turing, dan John von Neumann (<em>stored-program</em>), serta perubahan dampak sosial komputer dari Generasi I (tabung hampa) hingga Generasi IV (mikroprosesor/PC).</p>
+                <p>• <strong>Ekonomi &amp; Hukum Digital:</strong> Manfaat e-commerce/QRIS bagi UMKM, tantangan persaingan harga &amp; komisi platform, fenomena <em>gig economy</em>, perbedaan lisensi <em>Proprietary</em> vs <em>Open Source</em>, serta aturan UU ITE.</p>
+                <p>• <strong>Keamanan &amp; Etika Siber:</strong> Mengenal kejahatan siber (Phishing, Ransomware, Cyberbullying), langkah proteksi mandiri (2FA, password manager, update sistem), serta menjaga rekam jejak digital yang bersifat permanen.</p>
+                <p>• <strong>SDGs &amp; Karier Masa Depan:</strong> Peran informatika dalam SDG 4 (pendidikan/EdTech), SDG 11 (smart city), dan SDG 13 (pemantauan iklim/IoT), serta peran profesi seperti UI/UX Designer dan Data Scientist / AI Engineer.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Pembahasan & Kunci Jawaban Lengkap -->
